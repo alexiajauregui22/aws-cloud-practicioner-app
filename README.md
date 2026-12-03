@@ -20,7 +20,7 @@ Para una versión optimizada: `npm run build` y luego `npm run preview`.
 ## Qué incluye
 
 - **4 módulos** según la guía oficial: Conceptos (24%), Seguridad (30%), Tecnología (34%), Facturación (12%). Cada uno con lecciones, trucos de examen, flashcards y práctica por niveles.
-- **143 preguntas originales** (122 en el código y 21 en el paquete incluido), más variantes generadas sin límite, con retroalimentación por cada opción (por qué es correcta o incorrecta) y explicación general. Incluye preguntas de respuesta múltiple.
+- **1,713 preguntas estilo examen CLF-C02** en inglés (1,050 de [CloudCertPrep](https://github.com/nastaso/cloudcertprep), licencia MIT, y 663 originales; ver `THIRD_PARTY_NOTICES.md`), más variantes generadas sin límite. Cada una trae una explicación de por qué la correcta lo es y por qué fallan las demás. Incluye 335 preguntas de respuesta múltiple (Select TWO/THREE).
 - **Niveles Fácil, Medio y Avanzado**: Medio se desbloquea con 70% en Fácil y Avanzado con 70% en Medio (mínimo 6 respuestas).
 - **Simulacros** completos (65 preguntas, 90 min) y mini (20 preguntas, 28 min) con la distribución oficial por dominio, puntaje en escala 100 a 1000 y retroalimentación realista al terminar.
 - **136 flashcards**, una por cada servicio de AWS con su icono oficial de arquitectura, más conceptos clave.
@@ -42,8 +42,9 @@ Para una versión optimizada: `npm run build` y luego `npm run preview`.
 
 - **Generadores** (`src/data/generators`): 14 plantillas que crean variantes nuevas cada vez: segundos facturados en EC2, Fargate y RDS, GB-segundos y factura de Lambda, mínimos de duración y tamaño de S3, transferencia de datos, responsabilidad compartida por servicio y "¿qué servicio es?" con todo el catálogo. El id `g:<generador>:<semilla>` permite reconstruir la misma pregunta para revisarla.
 - **Sin repetición**: primero salen las preguntas nunca vistas, luego las falladas (después de un día) y luego las acertadas que ya descansaron (3 días por defecto, configurable en Ajustes). Si se agotan, se completa con variantes generadas antes de repetir. Cerca del 30% de cada práctica y del 20% de cada simulacro son variantes generadas.
+- **Banco principal**: `src/data/questions/exam-bank.json`, formato compacto `[id, dominio 0-3, tema, nivel 0-2, enunciado, opciones, respuestas, explicación, servicios]`. Respuestas múltiples (Select TWO) usan varios índices.
 - **Paquetes JSON**: en Ajustes > Fuentes de preguntas puedes importar un archivo o agregar una URL (por ejemplo `https://raw.githubusercontent.com/tu-usuario/tu-repo/main/preguntas.json`) y pulsar "Buscar actualizaciones" cuando la cambies. Un paquete con el mismo `id` reemplaza la versión anterior. La URL también puede ser un índice `{ "packs": ["a.json", "b.json"] }`.
-- Los paquetes incluidos están en `public/packs/` (índice en `public/packs/index.json`). Para agregar uno, crea el archivo y su nombre en el índice.
+- Los paquetes extra van en `public/packs/` (índice en `public/packs/index.json`, hoy vacío). Para agregar uno, crea el archivo y su nombre en el índice.
 
 Formato de una pregunta (el texto puede ser `"igual en ambos idiomas"` o `{ "es": "...", "en": "..." }`):
 
@@ -141,5 +142,3 @@ Nota sobre soporte: en 2026 AWS anunció Business Support+ (reemplaza Developer 
 - Watermelon UI (MIT): gauge. https://ui.watermelon.sh
 - Iconos: AWS Architecture Icons, vía el paquete `aws-icons`.
 - Spectral Drape es un componente de React Bits Pro; el archivo de respaldo incluido es código propio.
-#   a w s - c l o u d - p r a c t i c i o n e r - a p p  
- 

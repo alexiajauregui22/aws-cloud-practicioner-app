@@ -1,4 +1,0 @@
-{
-  "description": "Índice de paquetes incluidos. Agrega aquí el nombre de cada archivo .json nuevo y la app lo cargará al pulsar 'Buscar actualizaciones'.",
-  "packs": ["refuerzo-especifico.json"]
-}
