@@ -1,0 +1,4 @@
+{
+  "description": "Índice de paquetes adicionales. El banco principal (1,713 preguntas estilo examen) va dentro de la app; agrega aquí archivos .json extra y la app los cargará al pulsar 'Buscar actualizaciones'.",
+  "packs": []
+}
